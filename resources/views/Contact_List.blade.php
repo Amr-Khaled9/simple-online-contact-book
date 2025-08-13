@@ -11,16 +11,13 @@
         #contactsTable.dataTable th,
         #contactsTable.dataTable td {
             padding: 6px 8px;
-            /* تقليل البادينج */
         }
 
-        /* تصغير حجم أزرار وأيقونات الصفحات */
         .dataTables_wrapper .dataTables_paginate .paginate_button {
             padding: 4px 8px;
             font-size: 13px;
         }
 
-        /* تصغير الـ info والـ length */
         .dataTables_wrapper .dataTables_info,
         .dataTables_wrapper .dataTables_length {
             font-size: 13px;
@@ -137,7 +134,19 @@
             });
         });
     </script>
-
+    <script>
+        // Simple dropdown toggle
+        document.addEventListener("DOMContentLoaded", function() {
+            const toggle = document.getElementById('userMenuToggle');
+            const menu = document.getElementById('userMenu');
+            if (toggle) {
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+                });
+            }
+        });
+    </script>
 </body>
 
 </html>

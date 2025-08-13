@@ -22,7 +22,7 @@ const contactTable = document.querySelector("table tbody");
 const addForm = document.getElementById("addForm");
 const editForm = document.getElementById("editForm");
 
-addForm.addEventListener("submit", function(e) {
+addForm.addEventListener("submit", function (e) {
   e.preventDefault();
   const name = document.getElementById("addName").value;
   const email = document.getElementById("addEmail").value;
@@ -40,7 +40,7 @@ addForm.addEventListener("submit", function(e) {
   addForm.reset();
 });
 
-contactTable.addEventListener("click", function(e) {
+contactTable.addEventListener("click", function (e) {
   if (e.target.classList.contains("editBtn")) {
     e.preventDefault();
     editIndex = Array.from(contactTable.children).indexOf(e.target.closest("tr"));
@@ -56,7 +56,7 @@ contactTable.addEventListener("click", function(e) {
   }
 });
 
-editForm.addEventListener("submit", function(e) {
+editForm.addEventListener("submit", function (e) {
   e.preventDefault();
   if (editIndex !== null) {
     const row = contactTable.children[editIndex];
@@ -65,5 +65,41 @@ editForm.addEventListener("submit", function(e) {
     editForm.reset();
     editIndex = null;
     location.hash = "#contacts";
+  }
+});
+
+$(document).ready(function () {
+  $('#contactsTable').DataTable({
+    paging: true,
+    searching: true,
+    ordering: true,
+    info: true,
+    lengthChange: false,
+    pageLength: 10,
+    language: {
+      search: "Search:"
+    },
+    pagingType: 'simple_numbers',
+    dom: 'frtip'
+  });
+});
+document.addEventListener("DOMContentLoaded", function () {
+  const toggle = document.getElementById('userMenuToggle');
+  const menu = document.getElementById('userMenu');
+  if (toggle) {
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    });
+  }
+});
+document.addEventListener("DOMContentLoaded", function () {
+  const toggle = document.getElementById('userMenuToggle');
+  const menu = document.getElementById('userMenu');
+  if (toggle) {
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    });
   }
 });

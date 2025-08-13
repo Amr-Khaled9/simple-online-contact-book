@@ -65,21 +65,22 @@ table {
   background: rgba(255, 255, 255, 0.1);
 }
 
-th, td {
+th,
+td {
   padding: 12px;
   text-align: left;
 }
 
 th {
-  background: rgba(255,255,255,0.2);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 tr:nth-child(even) {
-  background: rgba(255,255,255,0.05);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 tr:hover {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .btn {
@@ -117,7 +118,7 @@ input {
   margin-bottom: 8px;
   border: none;
   border-radius: 6px;
-  background: rgba(255,255,255,0.8);
+  background: rgba(255, 255, 255, 0.8);
 }
 
 button {
@@ -131,4 +132,19 @@ button {
 
 button:hover {
   background: #0056b3;
+}
+
+#contactsTable.dataTable th,
+#contactsTable.dataTable td {
+  padding: 6px 8px;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_length {
+  font-size: 13px;
 }

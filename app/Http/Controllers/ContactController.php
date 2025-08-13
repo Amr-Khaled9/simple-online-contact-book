@@ -15,6 +15,7 @@ class ContactController extends Controller
      */
     public function index()
     {
+        // $contacts = Contact::all();  // paginate هنشيل دي عشان نقدر نعمل 
         $contacts = Contact::paginate(10);
         return view('contact_list', compact('contacts'));
     }
@@ -30,17 +31,18 @@ class ContactController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            "name" => 'required|string|min:3|max:50',
-            "email" => 'required|email',
-            "phone" => "required",
+            'name'  => 'required',
+            'email' => 'required|email|unique:contacts,email',
+            'phone' => 'required'
         ]);
+        // Contact::create($request->all()); // دي اتغيرت عشان حطيت auth
         $contact = new Contact;
         $contact->name = $request->name;
         $contact->email = $request->email;
         $contact->phone = $request->phone;
         $contact->user_id = Auth::user()->id;
         $contact->save();
-        return back()->with('success', 'Contact created successfully.');
+        return redirect()->route('contacts.index')->with('success', 'Contact added successfully');
     }
 
     /**
@@ -56,6 +58,7 @@ class ContactController extends Controller
      */
     public function edit($id)
     {
+        // لازم اجيب row الهعدل عليه 
         $contact = Contact::findOrFail($id);
         return view('Edit_Contact', compact('contact'));
     }
@@ -66,9 +69,9 @@ class ContactController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            "name" => 'required|string|min:3|max:50',
-            "email" => 'required|email',
-            "phone" => "required",
+            'name'  => 'required',
+            'email' => 'required|email|unique:contacts,email,' . $id,
+            'phone' => 'required'
         ]);
 
         $contact = Contact::findOrFail($id);
@@ -77,17 +80,17 @@ class ContactController extends Controller
             'email' => $request->email,
             'phone' => $request->phone
         ]);
-
+        // back هيرحع علي نفس الصفحه عشان الرساله تتعرض
         return back()->with('success', 'Contact Update successfully.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($id)
+    public function destroy(Contact $contact)
     {
-        $contact = Contact::findOrFail($id);
         $contact->delete();
+        // back هيرحع علي نفس الصفحه عشان الرساله تتعرض
         return back()->with('fail', 'Contact Delete successfully.');
     }
 }

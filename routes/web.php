@@ -13,8 +13,8 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 
-Route::resource('contacts',ContactController::class);
- Route::view('add_contact','add_contact');
+Route::resource('contacts',ContactController::class)->middleware(['auth']);
+Route::view('add_contact','add_contact')->middleware(['auth']);
 
 
 
