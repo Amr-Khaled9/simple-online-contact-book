@@ -16,7 +16,7 @@ class ContactController extends Controller
     public function index()
     {
         // $contacts = Contact::all();  // paginate هنشيل دي عشان نقدر نعمل 
-        $contacts = Contact::paginate(10);
+        $contacts = Contact::where('user_id',Auth::user()->id)->paginate( 3);
         return view('contact_list', compact('contacts'));
     }
 

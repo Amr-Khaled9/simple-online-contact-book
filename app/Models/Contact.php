@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Contact extends Model
 {
-       protected $guarded = [ ];
+    protected $fillable = ['name', 'email', 'phone', 'user_id'];
 
        public function user() {
            return $this->belongsTo(User::class , 'user_id');
